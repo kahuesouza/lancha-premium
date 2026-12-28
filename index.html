@@ -29,7 +29,7 @@ img,video,canvas{display:block}button{font:inherit;color:inherit;background:none
 .abre .tx{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:calc(max(44px,7vh) + env(safe-area-inset-bottom));display:grid;gap:18px;justify-items:start}
 h1{font-size:clamp(84px,15.5vw,250px);line-height:.8}.abre p{font-size:clamp(18px,1.6vw,23px);max-width:34ch}
 /* escolha */
-.esc{display:grid;grid-template-columns:repeat(3,1fr);height:min(100svh,900px);min-height:600px}
+.esc{display:grid;grid-template-columns:repeat(3,1fr);height:min(78svh,760px);min-height:480px}
 .esc button{position:relative;overflow:hidden;text-align:left;isolation:isolate}
 .esc .ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .esc button:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,42,91,0) 35%,rgba(11,42,91,.9))}
@@ -48,7 +48,11 @@ h1{font-size:clamp(84px,15.5vw,250px);line-height:.8}.abre p{font-size:clamp(18p
 .pi,.modo,.men{background:rgba(11,42,91,.86)}.pi{display:flex;align-items:center;gap:9px;min-height:54px;padding:4px 22px 0;border-radius:99px;font:400 21px/1 var(--h);text-transform:uppercase;transition:background .2s}.pi:hover{background:var(--mar)}.pi svg{width:19px;height:19px;margin-top:-4px;fill:none;stroke:var(--sol);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tr{position:relative}.men{position:absolute;top:calc(100% + 8px);left:0;min-width:100%;padding:8px;border-radius:24px;background:var(--baia);display:grid;gap:4px}.men[hidden]{display:none}.men button{display:flex;align-items:center;gap:12px;min-height:58px;padding:4px 20px 4px 8px;border-radius:18px;font:400 23px/1 var(--h);text-transform:uppercase;text-align:left}.men img{width:46px}.men button:hover{background:var(--mar)}.men button[aria-pressed=true]{background:var(--sol);color:var(--baia)}
 .modo{display:flex;gap:4px;padding:5px;border-radius:99px}.modo button{min-height:44px;padding:4px 20px 0;border-radius:99px;font:400 21px/1 var(--h);text-transform:uppercase;transition:background .25s,color .25s}.modo button[aria-pressed=true]{background:var(--sol);color:var(--baia)}
-.com{display:flex;gap:12px}.com .bt{flex-direction:column;gap:1px;min-height:84px;min-width:215px;font-size:32px;padding:10px 26px 6px;border-radius:26px}.com small{font:700 15px/1.3 halcom,"Nunito Sans",sans-serif;text-transform:none}.com .cl{background:#fff}.abre .pg{font-weight:700;margin-bottom:-6px}
+.mds{background:var(--areia);color:var(--baia);padding:52px var(--g) clamp(56px,6vw,90px)}.mds .w{display:grid;gap:12px;margin-bottom:28px;padding-right:130px}.mds h2,.rc h2{font-size:clamp(56px,7vw,112px);line-height:.88}.mds .w p,.rc p{font-size:clamp(19px,1.6vw,23px);max-width:44ch}
+.com{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.4vw,56px)}.com article{display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;justify-items:start;cursor:pointer}.com h3{font-size:clamp(44px,3.8vw,60px);margin-top:4px}.com p{font-size:clamp(18px,1.3vw,20px);max-width:58ch}.com .bt{margin-top:6px}
+.dem{width:100%;aspect-ratio:585/345;border-radius:22px;overflow:hidden;background:#0c3570}.dem svg{display:block;width:100%;height:100%}.mud{margin-top:clamp(30px,3vw,44px);font-weight:700;font-size:18px}
+.rc{padding:clamp(104px,9vw,130px) var(--g) 34px;display:grid;gap:12px}.dica{font-weight:700}
+.avi{position:absolute;z-index:7;left:50%;top:calc(max(22px,3.2vh) + 70px + env(safe-area-inset-top));transform:translate(-50%,-10px);opacity:0;pointer-events:none;background:#fff;color:var(--baia);font-weight:700;line-height:1.3;padding:11px 20px;border-radius:18px;text-align:center;width:max-content;max-width:calc(100% - 32px);transition:opacity .3s,transform .3s}.avi.vis{transform:translate(-50%,0)!important}
 .res .vt{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:18px;font-weight:700}.vt a{padding:8px 0}
 .ini{position:absolute;z-index:5;left:var(--g);bottom:max(56px,9vh);max-width:min(40vw,560px);display:grid;gap:16px;justify-items:start}
 .ini img{width:clamp(96px,11vw,160px)}.ini h2{font-size:clamp(58px,7.6vw,124px)}.ini p{font-size:20px;max-width:30ch}
@@ -87,11 +91,14 @@ dialog .x,dialog .s{position:absolute;width:54px;height:54px;border-radius:50%;b
 h1{font-size:min(29vw,132px)}
 .esc{grid-template-columns:1fr;height:auto}.esc button{height:62svh;min-height:360px}.esc b{font-size:64px}.esc .ic{width:92px}
 .tr{position:static}.men{top:56px;max-width:100%}.abre .fx{top:-19%;height:119%}.nav{left:16px;right:16px;transform:none;top:calc(84px + env(safe-area-inset-top));gap:8px}.pi{min-height:48px;font-size:20px;padding:4px 18px 0}.modo{position:absolute;left:64px;top:-65px}.modo button{min-height:38px;padding:4px 13px 0;font-size:19px}.modo span{display:none}
-.com{width:100%;gap:10px}.com .bt{flex:1;min-width:0;padding:10px 8px 6px;font-size:29px}.com small{font-size:13.5px}
+.mds{padding-top:96px}.mds .w{padding-right:0}.com{grid-template-columns:1fr;gap:44px}.com .bt{width:100%}.avi{top:calc(142px + env(safe-area-inset-top))}
 .ini,.fim{right:var(--g);max-width:none;bottom:calc(28px + env(safe-area-inset-bottom));gap:12px}.ini img{width:84px}.ini h2,.fim h2{font-size:17vw}.ini p{font-size:18px}
 .par{flex-direction:column;align-items:stretch;gap:18px;padding:150px 20px calc(24px + env(safe-area-inset-bottom))}.par .nm{gap:14px}.par .n{font-size:118px}.par h3{font-size:min(15vw,66px)}.lad{justify-items:stretch}.min button{flex:1;width:auto;height:62px}.fim .bt{min-height:50px;font-size:20px;padding:4px 18px 0}.pin span{font-size:12px;padding:6px 8px 7px}.bts .bt{flex:1;padding:4px 10px 0}
 .lan .w,.bor{grid-template-columns:1fr}.mos{gap:10px}.mos>*{border-radius:16px}.bor ul{gap:34px 18px}.bor li{flex-direction:column;align-items:flex-start;gap:14px;font-size:28px}.bor li svg{width:88px}
 }
+@media(max-width:820px) and (max-height:800px){.ini p:not(.dica){display:none}}
+@media(min-width:1051px){.mds .w{grid-template-columns:auto 1fr;gap:clamp(28px,3.4vw,56px);align-items:end}.mds .w p{padding-bottom:6px;max-width:40ch}}
+@media(min-width:821px) and (max-width:1050px){.ini p{max-width:19ch}}
 @media(max-width:820px) and (max-height:700px){.par p{display:none}.par .n{font-size:92px}}
 @media(prefers-reduced-motion:reduce){.ent{display:none}*{transition-duration:.01s!important}}
 </style></head><body>
@@ -100,12 +107,17 @@ h1{font-size:min(29vw,132px)}
 <header class="top"><a href="#inicio" aria-label="Velaryon, voltar ao início"><img src="img/logo_branca.svg" alt=""></a><a class="bt zap" target="_blank" rel="noopener">WhatsApp</a></header>
 <main>
 <section class="abre" id="inicio"><picture><source media="(max-aspect-ratio:1/1)" srcset="fotos/premium_p.webp"><img class="fx" src="fotos/premium_h.webp" alt="Lancha Premium branca em água verde, vista do alto" fetchpriority="high"></picture>
-<div class="tx"><h1>Lancha<br>Premium</h1><p>Focker de 25,5 pés para até 9 passageiros, com internet Starlink a bordo.</p><p class="pg" id="pg">Como você quer navegar?</p><div class="com" role="group" aria-labelledby="pg"><button class="bt" data-m="auto">Automático<small>A lancha leva você</small></button><button class="bt cl" data-m="manual">Manual<small>Você conduz</small></button></div></div></section>
-<section class="esc" id="roteiros" aria-label="Escolha o roteiro"></section>
+<div class="tx"><h1>Lancha<br>Premium</h1><p>Focker de 25,5 pés para até 9 passageiros, com internet Starlink a bordo.</p><a class="bt" href="#modos">Começar o roteiro</a></div></section>
+<section class="mds" id="modos"><div class="w"><h2>Roteiro interativo</h2><p>Conheça o passeio sem sair de casa. Primeiro, escolha como você quer ver o trajeto.</p></div>
+<div class="com"><article data-m="auto"><div class="dem" aria-hidden="true"></div><h3>Automático</h3><p><strong>É só assistir.</strong> A lancha faz o trajeto sozinha e mostra as fotos de cada parada. Assista e veja se essa experiência faz sentido para você.</p><button class="bt">Assistir ao trajeto</button></article>
+<article data-m="manual"><div class="dem" aria-hidden="true"></div><h3>Manual</h3><p><strong>No seu tempo.</strong> Você conduz a lancha: role a tela para avançar e fique em cada parada o quanto quiser.</p><button class="bt">Conduzir a lancha</button></article></div>
+<p class="mud">Mudou de ideia no caminho? Toque em Automático ou Manual no topo do mapa.</p></section>
+<section class="rot" id="roteiros"><div class="rc"><h2>Agora, escolha o roteiro</h2><p aria-live="polite"></p></div><div class="esc"></div></section>
 <section class="via" id="viagem" aria-label="Viagem pelo roteiro"><div class="pal">
 <canvas class="mar" aria-hidden="true"></canvas><div class="pins"></div><canvas class="agua" aria-hidden="true"></canvas>
 <nav class="nav" aria-label="Viagem"><button class="pi" data-ir="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início</button><div class="tr"><button class="pi troca" aria-expanded="false" aria-controls="men">Trocar roteiro<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="men" id="men" hidden></div></div><div class="modo" role="group" aria-label="Modo de navegação"><button data-m="auto">Auto<span>mático</span></button><button data-m="manual">Manual</button></div></nav>
-<div class="ini"><img alt=""><h2></h2><p></p><button class="bt zarpa">Zarpar</button></div>
+<div class="avi" role="status"></div>
+<div class="ini"><img alt=""><h2></h2><p></p><p class="dica"></p><button class="bt zarpa">Zarpar</button></div>
 <div class="par" aria-live="polite"><div class="nm"><span class="n"></span><div><h3></h3><p></p></div></div><div class="lad"><div class="min" role="group" aria-label="Fotos da parada"></div><div class="bts"><button class="bt cl cheia">Tela cheia</button><button class="bt prox">Próxima parada</button></div></div></div>
 <div class="fim"><h2>De volta ao cais</h2><div></div></div>
 <span class="osm">© colaboradores do OpenStreetMap</span></div></section>
@@ -185,13 +197,14 @@ function vai(p,ms){para();const a=scrollY,b=rolaP(p),t0=performance.now();if(cal
 const pParada=j=>INI+j*C+VEL+AB+FICA*.45;
 const navega=j=>vai(j>4?T:pParada(j),Math.min(6500,1400+Math.abs((j>4?T:pParada(j))-alvo)*1250));
 // automatico: a lancha segue sozinha. manual: a pessoa conduz. rolar a tela durante o automatico passa para o manual
-function poeModo(m){modo=m;para();$$('.modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))}
+const DICA={auto:'É só assistir: a lancha já vai sair.',manual:'Role a tela ou toque em Zarpar.'},AVISO={auto:'Automático: é só assistir',manual:'Manual: role a tela para avançar'},ESC={auto:'Toque em um roteiro e assista. A lancha navega sozinha.',manual:'Toque em um roteiro e conduza a lancha no seu tempo.'};let tAv;
+function poeModo(m){const mudou=m!=modo;modo=m;para();$('.dica').textContent=DICA[m];$('.rc p').textContent=ESC[m];if(mudou&&noMapa()){const a=$('.avi');a.textContent=AVISO[m];a.classList.add('vis');clearTimeout(tAv);tAv=setTimeout(()=>a.classList.remove('vis'),3200)}$$('.modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))}
 const noMapa=()=>scrollY>=via.offsetTop-2&&scrollY<=via.offsetTop+curso()+2;
 const assume=()=>{if(dlg.open)return;if(modo=='auto'&&noMapa())poeModo('manual');else para()};
 addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>3)assume()},{passive:true});addEventListener('touchmove',assume,{passive:true});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!men.hidden){fecha();bT.focus()}if(/^(Arrow(Up|Down)|Page|Home|End)/.test(e.key)||e.key==' '&&!e.target.closest('button,a'))assume()});
 function leva(dt,i,f,ok){if(modo!='auto'||corre||dlg.open||!men.hidden||!noMapa()||pp!=alvo||pp>=T-.01)return;
- esp+=dt;if(pp<INI*.9){if(esp>1900)navega(0);return}
+ esp+=dt;if(pp<INI*.9){if(esp>3000)navega(0);return}
  const naFoto=i<5&&f>=VEL+AB&&f<=VEL+AB+FICA;
  if(naFoto){if(ok>.99&&esp>2800)fotoN+1<rota.par[par].q?mostra(par,fotoN+1):navega(par+1);return}
  if(esp>300)navega(i<5&&f<VEL+AB?i:i+1)}
@@ -251,13 +264,24 @@ $('.esc').onclick=men.onclick=elF.onclick=e=>{const b=e.target.closest('button[d
 function fecha(){men.hidden=true;bT.setAttribute('aria-expanded',false)}
 bT.onclick=()=>{men.hidden=!men.hidden;bT.setAttribute('aria-expanded',!men.hidden)};addEventListener('pointerdown',e=>{if(!e.target.closest('.tr'))fecha()});
 $('.modo').onclick=e=>{const b=e.target.closest('button');if(b)poeModo(b.dataset.m)};
-$('.com').onclick=e=>{const b=e.target.closest('button');if(b){poeModo(b.dataset.m);$('#roteiros').scrollIntoView({behavior:calmo?'auto':'smooth'})}};
+$('.abre .bt').onclick=e=>{e.preventDefault();$('#modos').scrollIntoView({behavior:calmo?'auto':'smooth'})};
+$('.com').onclick=e=>{const b=e.target.closest('[data-m]');if(b){poeModo(b.dataset.m);$('#roteiros').scrollIntoView({behavior:calmo?'auto':'smooth'})}};
 $('[data-ir]').onclick=()=>{para();scrollTo({top:0,behavior:'auto'})};$$('.top a[href^="#"],.vt a').forEach(a=>a.addEventListener('click',para));
 pins.onclick=e=>{const b=e.target.closest('button');if(b)navega(+b.dataset.j)};$('.zarpa').onclick=()=>navega(0);$('.prox').onclick=()=>navega(par+1);
 $('.min').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.n!=fotoN)mostra(par,+b.dataset.n)};
 $('.cheia').onclick=()=>{const p=rota.par[par];cheia(Array.from({length:p.q},(_,i)=>foto(p.id,i)),fotoN)};
 $('.mos').onclick=e=>{if(e.target.tagName!='IMG')return;const l=$$('.mos img');cheia(l.map(x=>x.src),l.indexOf(e.target))};
 $$('.mos video').forEach(v=>{if(calmo){v.controls=true;return}new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v)});
-{const cla=[$('.lan'),$('.bor')],tp=$('.top');addEventListener('scroll',()=>{const y=50;tp.classList.toggle('cla',cla.some(e=>{const b=e.getBoundingClientRect();return b.top<y&&b.bottom>y}))},{passive:true})}
+{const cla=[$('.mds'),$('.lan'),$('.bor')],tp=$('.top');addEventListener('scroll',()=>{const y=50;tp.classList.toggle('cla',cla.some(e=>{const b=e.getBoundingClientRect();return b.top<y&&b.bottom>y}))},{passive:true})}
 mede();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;mede()}});escolhe(0);poeModo('manual');requestAnimationFrame(quadro);
+/* ---------- exemplo de cada modo: o proprio Roteiro Sul em miniatura ---------- */
+$$('.dem').forEach((el,man)=>{const x=R[0],L=x.tudo,A=x.ac,Q=[0,...x.fim],N=3,lin=L.map(p=>p.map(v=>v.toFixed(1))).join(' ');
+ el.innerHTML=`<svg viewBox="215 272 585 345" preserveAspectRatio="xMidYMid slice"><image href="${S('img/mapa2.webp')}" width="800" height="920"/><polyline points="${lin}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 11"/><polyline class="fe" fill="none" stroke="#FFBE2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`+x.par.map((p,i)=>`<g transform="translate(${p.pin})"><circle r="17" fill="#FFBE2B" stroke="#0B2A5B" stroke-width="3"/><text y="8" text-anchor="middle" fill="#0B2A5B" style="font:400 23px var(--h)">${i+1}</text></g>`).join('')+`<image class="bc" href="${S('img/barco_premium.webp')}" x="-30" y="-36" width="60" height="72"/><g class="fo">`+x.par.slice(0,N).map(p=>`<image href="${S(`fotos/${p.id}_1_p.webp`)}" x="-62" y="-62" width="124" height="124" preserveAspectRatio="xMidYMid slice" style="clip-path:circle(60px at 50% 50%)"/>`).join('')+`<circle r="61" fill="none" stroke="#fff" stroke-width="6"/></g>${man?'<g class="dd"><circle r="30" fill="#fff" opacity=".4"/><circle r="17" fill="#fff"/></g>':''}</svg>`;
+ const bc=$('.bc',el),fo=$('.fo',el),fe=$('.fe',el),dd=$('.dd',el),fs=$$('image',fo),MV=man?1.9:1.5,FT=man?2.3:1.5;let on=false,t0=0;
+ const pinta=t=>{t%=N*(MV+FT);const i=Math.floor(t/(MV+FT)),u=t-i*(MV+FT),d=mix(Q[i],Q[i+1],sm(u/MV)),b=em(L,A,d),f=em(L,A,d+5),g=em(L,A,d-5),h=Math.atan2(f[1]-g[1],f[0]-g[0]),o=u<MV?0:sm((u-MV)/.3)*(1-sm((u-MV-FT+.25)/.25));
+  bc.setAttribute('transform',`translate(${b}) rotate(${h*180/Math.PI+90})`);let j=0;while(A[j]<d&&j<A.length-1)j++;fe.setAttribute('points',[...L.slice(0,j),b].join(' '));
+  fo.setAttribute('transform',`translate(${b[0]} ${b[1]-10}) scale(${.6+.4*o})`);fo.style.opacity=o;fs.forEach((q,k)=>q.style.display=k==i?'':'none');
+  if(dd){const k=(u/MV*2)%1;dd.setAttribute('transform',`translate(765 ${mix(520,410,sm(k))})`);dd.style.opacity=u<MV?Math.min(1,k*6,(1-k)*6):0}};
+ if(calmo){pinta(MV+FT*.5);return}pinta(0);const roda=n=>{if(!on)return;if(!t0)t0=n;pinta((n-t0)/1000);requestAnimationFrame(roda)};
+ new IntersectionObserver(e=>{const a=e[0].isIntersecting;if(a&&!on){on=true;requestAnimationFrame(roda)}else if(!a)on=false}).observe(el)});
 </script></body></html>
